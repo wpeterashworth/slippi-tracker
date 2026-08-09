@@ -1,0 +1,19 @@
+# Local, personal, or generated files -- keep out of version control.
+
+# SQLite database built from your replays (contains your and opponents'
+# connect codes, display names, and local file paths). Rebuild with ingest.py.
+slippi.db
+slippi.db-journal
+slippi.db-wal
+slippi.db-shm
+
+# Your personal config (connect code + local replay path). Copy from
+# config.example.py and edit locally.
+config.py
+
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/

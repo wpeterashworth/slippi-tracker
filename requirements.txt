@@ -1,0 +1,5 @@
+peppi-py>=0.8.6
+streamlit>=1.40
+pandas>=2.0
+plotly>=5.20
+watchdog>=4.0
