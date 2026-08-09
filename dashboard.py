@@ -23,7 +23,27 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-import config
+try:
+    import config
+except ModuleNotFoundError:
+    # Cloud deploy (e.g. Streamlit Community Cloud): config.py is gitignored and
+    # absent. Fall back to sane defaults, overridable via Streamlit secrets, so
+    # the app still runs against the committed slippi.db.
+    import os as _os
+    import types as _types
+
+    def _secret(key, default):
+        try:
+            return st.secrets[key]
+        except Exception:
+            return default
+
+    config = _types.SimpleNamespace(
+        DB_PATH=_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "slippi.db"),
+        DISPLAY_TIMEZONE=_secret("DISPLAY_TIMEZONE", "America/Los_Angeles"),
+        MY_CONNECT_CODE=_secret("MY_CONNECT_CODE", ""),
+    )
+
 from melee_ids import LEGAL_STAGES
 
 # --------------------------------------------------------------------------- #

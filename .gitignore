@@ -1,8 +1,10 @@
 # Local, personal, or generated files -- keep out of version control.
 
-# SQLite database built from your replays (contains your and opponents'
-# connect codes, display names, and local file paths). Rebuild with ingest.py.
-slippi.db
+# SQLite database built from your replays. NOTE: this is intentionally committed
+# so the Streamlit Cloud app has data to read. It contains your and opponents'
+# connect codes and display names, which are therefore public. If you don't want
+# that, re-add `slippi.db` below and switch the app to an in-browser uploader.
+# The transient WAL/journal sidecars stay ignored -- never commit those.
 slippi.db-journal
 slippi.db-wal
 slippi.db-shm
